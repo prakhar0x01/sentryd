@@ -1,0 +1,24 @@
+id: typosquat-popular
+name: "Typosquat of a popular package"
+category: malicious-package
+severity: high
+confidence: medium
+applies_to: [npm, pypi]
+signal:
+  type: name-distance
+  params:
+    max_edit_distance: 1
+    keyboard_aware: false
+    min_name_length: 4
+    compare_against: bundled-popularity
+escalate_to_llm: true
+rationale: >
+  Names within edit-distance 1 of a popular package are a classic delivery vector,
+  but the static signal alone is not conclusive (legitimate forks and short names
+  collide), so confidence is medium and a hit escalates to behavioral analysis
+  rather than auto-failing. A name that is itself a known popular package never
+  fires, which keeps close-but-legitimate pairs (preact/react) quiet.
+remediation: "Confirm the intended package name; pin the verified package and version."
+references:
+  - https://owasp.org/www-community/attacks/Typosquatting
+  - https://capec.mitre.org/data/definitions/630.html

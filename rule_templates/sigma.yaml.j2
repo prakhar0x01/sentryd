@@ -1,0 +1,32 @@
+title: {{ title | default('Suspicious package install-script credential access') }}
+id: {{ id | default('00000000-0000-0000-0000-000000000000') }}
+status: {{ status | default('experimental') }}
+description: >
+  {{ description | default('Detects a package-manager install hook reading credential files, consistent with a malicious-package credential-exfiltration behavior identified by Sentryd.') }}
+logsource:
+  category: {{ logsource_category | default('process_creation') }}
+  product: {{ logsource_product | default('linux') }}
+detection:
+  selection:
+    ParentImage|endswith:
+{% for img in parent_images | default(['/npm', '/node', '/python', '/pip']) %}
+      - '{{ img }}'
+{% endfor %}
+    CommandLine|contains:
+{% for needle in command_line_contains | default(['.npmrc', '.aws/credentials', '.config/gcloud']) %}
+      - '{{ needle }}'
+{% endfor %}
+  condition: selection
+level: {{ level | default('high') }}
+tags:
+{% for tag in tags | default(['attack.exfiltration', 'attack.t1552.001']) %}
+  - {{ tag }}
+{% endfor %}
+falsepositives:
+{% for fp in falsepositives | default(['Legitimate tooling that reads credential files during setup']) %}
+  - {{ fp }}
+{% endfor %}
+references:
+{% for ref in references | default(['https://github.com/prakhar0x01/sentryd']) %}
+  - {{ ref }}
+{% endfor %}

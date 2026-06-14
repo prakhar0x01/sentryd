@@ -1,0 +1,19 @@
+# Sentryd pre-commit hook provider.
+# Consumers add this to their .pre-commit-config.yaml:
+#
+#   repos:
+#     - repo: https://github.com/prakhar0x01/sentryd
+#       rev: v0.1.0
+#       hooks:
+#         - id: sentryd
+#
+# The hook scans the whole repo (not just staged files) and stays offline by
+# default (--no-enrich) so commits remain fast; drop that arg to enable OSV lookups.
+- id: sentryd
+  name: Sentryd supply-chain scan
+  description: Scan dependencies and CI/CD config for malicious packages and pipeline compromise.
+  entry: sentryd scan .
+  language: python
+  pass_filenames: false
+  always_run: true
+  args: ["--no-enrich", "--fail-on", "high"]

@@ -1,0 +1,14 @@
+{
+  "name": "npm-clean-fixture",
+  "version": "1.0.0",
+  "description": "A minimal, clean npm project used as a true-negative fixture.",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "express": "^4.18.2",
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

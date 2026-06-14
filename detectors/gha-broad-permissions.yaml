@@ -1,0 +1,23 @@
+id: gha-broad-permissions
+name: "GitHub Actions workflow grants write-all permissions"
+category: ci-cd
+severity: medium
+confidence: high
+applies_to: [npm, pypi]
+signal:
+  type: ci-posture
+  params:
+    check: broad-permissions
+escalate_to_llm: false
+rationale: >
+  `permissions: write-all` gives the workflow's GITHUB_TOKEN write access to every
+  scope (contents, packages, deployments, etc.), so any code that runs in the job
+  — including a compromised dependency or action — can push commits, publish
+  packages, or alter releases. Deterministic and high-confidence; severity medium
+  because impact requires another foothold in the job.
+remediation: >
+  Replace write-all with the minimal explicit permissions the job needs
+  (e.g. permissions: { contents: read }).
+references:
+  - https://docs.github.com/en/actions/security-guides/automatic-token-authentication#permissions-for-the-github_token
+  - https://attack.mitre.org/techniques/T1078/

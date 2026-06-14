@@ -1,0 +1,39 @@
+# Sentryd configuration — copy to `sentryd.yaml` in your repo root and edit.
+# Every value here can also be overridden by an environment variable
+# (SENTRYD_* or ANTHROPIC_API_KEY) or by a CLI flag, which take precedence.
+
+# Anthropic API key for the LLM behavioral tier. Prefer setting the
+# ANTHROPIC_API_KEY environment variable over putting a key in this file.
+# Leave empty to run in static-only mode (Sentryd degrades gracefully).
+api_key: ""
+
+# Minimum severity that fails a CI gate: info | low | medium | high | critical.
+fail_on: high
+
+# Enable the LLM behavioral tier by default. Automatically disabled if no API
+# key is available, regardless of this setting.
+deep: false
+
+# Network enrichment: OSV known-vulnerability lookups, deps.dev transitive
+# resolution, and registry-backed dependency-confusion checks. Disable for
+# fully offline / hermetic runs (equivalent to the --no-enrich flag).
+enrich: true
+
+# Ecosystems to scan.
+ecosystems: [npm, pypi]
+
+# Default machine output format: json | sarif | html.
+output: json
+
+# Directory for the content-addressed cache (LLM verdicts, fetched metadata,
+# and the persisted last scan used by `sentryd rules`).
+cache_dir: ~/.cache/sentryd
+
+# Logging level: debug | info | warning | error. Quiet (warning) by default;
+# raise to info/debug for pipeline detail. Set LOG_FORMAT=json for structured
+# logs in CI.
+log_level: warning
+
+# Optional: path to a policy-as-code file (see sentryd.policy.yaml.example).
+# Also settable per-run with `--policy`.
+# policy_file: sentryd.policy.yaml

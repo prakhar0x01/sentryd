@@ -1,0 +1,11 @@
+{
+  "name": "npm-unpinned-fixture",
+  "version": "1.0.0",
+  "description": "True-positive fixture for unpinned-dependency: floating ranges and NO lockfile present.",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "express": "^4.18.2",
+    "lodash": "~4.17.21"
+  }
+}

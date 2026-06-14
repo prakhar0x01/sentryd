@@ -1,0 +1,2 @@
+# Detector definitions live here as declarative YAML (one per detector).
+# See the detector-authoring skill. None ship in M0.

@@ -1,0 +1,12 @@
+name: release
+on: [push]
+
+permissions: write-all
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@main
+      - uses: actions/setup-node@v3
+      - run: npm publish

@@ -1,0 +1,23 @@
+id: unpinned-dependency
+name: "Unpinned dependency without a lockfile"
+category: dependency
+severity: low
+confidence: high
+applies_to: [npm, pypi]
+signal:
+  type: manifest-shape
+  params:
+    check: version-pinning
+escalate_to_llm: false
+rationale: >
+  A floating version range with no committed lockfile means the build can resolve
+  a different (possibly compromised) version on any future install. This is a
+  deterministic posture issue, not a behavioral one, so confidence is high,
+  severity is low (hygiene, not active compromise), and it does not escalate to
+  the LLM tier. A floating range *with* a lockfile is fine and stays quiet.
+remediation: >
+  Commit a lockfile (package-lock.json / requirements with hashes) or pin exact
+  versions so installs are reproducible.
+references:
+  - https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json
+  - https://slsa.dev/spec/v1.0/requirements

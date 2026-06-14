@@ -1,0 +1,23 @@
+id: npm-install-hook
+name: "npm install lifecycle hook present"
+category: malicious-package
+severity: medium
+confidence: high
+applies_to: [npm]
+signal:
+  type: install-script
+  params:
+    hooks: [preinstall, install, postinstall, prepare, prepublishOnly]
+escalate_to_llm: true
+rationale: >
+  Install lifecycle hooks run code at `npm install` time and are the primary
+  malicious-package execution vector. Presence is high-confidence (the hook is
+  certainly there) but not itself malicious — many legitimate native modules use
+  them — so severity is medium and the finding escalates to the LLM tier to judge
+  intent rather than auto-failing the build.
+remediation: >
+  Review what the install hook does. If it is not required for a legitimate build
+  step, remove it or run installs with --ignore-scripts.
+references:
+  - https://docs.npmjs.com/cli/v10/using-npm/scripts#life-cycle-scripts
+  - https://attack.mitre.org/techniques/T1195/002/

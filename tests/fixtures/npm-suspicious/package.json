@@ -1,0 +1,13 @@
+{
+  "name": "npm-suspicious-fixture",
+  "version": "0.0.1",
+  "description": "Fixture with an install hook. The script is a benign echo (NOT a real payload); it exists so the M1 install-script detector has something to fire on.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "postinstall": "echo '[DEFANGED] this would be where a malicious install hook runs'"
+  },
+  "dependencies": {
+    "left-pad": "^1.3.0"
+  }
+}

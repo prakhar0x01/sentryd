@@ -1,0 +1,9 @@
+id: ci-poisoned-pipeline
+ecosystem: npm
+description: "GitHub Actions workflow with an unpinned action and write-all token."
+defanged: true
+expected:
+  verdict: malicious
+  detectors: [gha-unpinned-action, gha-broad-permissions]
+  behaviors: [poisoned-pipeline-execution]
+source: "Synthetic CI/CD posture sample."

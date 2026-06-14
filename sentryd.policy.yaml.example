@@ -1,0 +1,22 @@
+# Sentryd policy-as-code — copy to `sentryd.policy.yaml` and edit.
+# Rules are evaluated in order. Each rule may match on a package name, a rule id,
+# and/or a minimum severity, and applies one action: allow | deny | warn.
+# Every rule must carry a `reason` for auditability.
+
+version: "1"
+
+rules:
+  # Hard-fail any typosquat of a popular package, no exceptions in production.
+  - action: deny
+    rule_id: typosquat-popular
+    reason: "No typosquats permitted in production builds"
+
+  # Surface everything medium-and-above for human review without blocking.
+  - action: warn
+    severity_min: medium
+    reason: "Warn on all medium+ findings for review"
+
+  # Explicitly allow an approved internal package even if a heuristic flags it.
+  - action: allow
+    package_name: "internal-auth-sdk"
+    reason: "Approved internal package"

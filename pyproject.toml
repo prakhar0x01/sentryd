@@ -1,0 +1,100 @@
+[project]
+name = "sentryd"
+version = "0.1.0"
+description = "AI-assisted software supply-chain defense: finds malicious packages and pipeline compromise, explains every finding, and emits blue-team detection rules."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "prakhar0x01" }]
+maintainers = [{ name = "prakhar0x01" }]
+keywords = [
+    "security",
+    "supply-chain",
+    "malware-detection",
+    "sbom",
+    "sigma",
+    "sast",
+    "dependency-scanning",
+    "devsecops",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+dependencies = [
+    "anthropic>=0.40",
+    "typer>=0.12",
+    "rich>=13",
+    "httpx>=0.27",
+    "pydantic>=2",
+    "pyyaml>=6",
+    "jinja2>=3",
+    "structlog>=24",
+    "pysigma>=0.11",
+]
+
+[project.urls]
+Homepage = "https://github.com/prakhar0x01/sentryd"
+Repository = "https://github.com/prakhar0x01/sentryd"
+Issues = "https://github.com/prakhar0x01/sentryd/issues"
+Documentation = "https://github.com/prakhar0x01/sentryd#readme"
+
+[project.scripts]
+sentryd = "sentryd.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sentryd"]
+
+# Dev dependencies (PEP 735). `uv sync` installs this group by default.
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-httpx",
+    "mypy",
+    "ruff",
+    "types-pyyaml",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.flake8-bugbear]
+# Typer relies on calls in argument defaults; treat them as immutable so B008
+# does not fire. We use the Annotated style throughout, but this is belt-and-braces.
+extend-immutable-calls = ["typer.Argument", "typer.Option"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["sentryd"]
+
+[tool.mypy]
+strict = true
+ignore_missing_imports = true
+python_version = "3.12"
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "live: tests that hit the real Anthropic API (opt-in, cost money, skipped by default)",
+    "corpus: malicious-package zoo regression tests",
+]

@@ -1,0 +1,9 @@
+- rule: {{ rule | default('Sentryd - package install script reads credential files') }}
+  desc: >
+    {{ desc | default('Detects a package-manager install hook reading credential files at runtime, consistent with malicious-package credential exfiltration.') }}
+  condition: >
+    {{ condition | default('spawned_process and proc.pname in (npm, node, python, pip) and (fd.name contains ".npmrc" or fd.name contains ".aws/credentials" or fd.name contains ".config/gcloud")') }}
+  output: >
+    {{ output | default('Credential file accessed by package install script (command=%proc.cmdline file=%fd.name parent=%proc.pname container=%container.id)') }}
+  priority: {{ priority | default('WARNING') }}
+  tags: [{{ tags | default('supply_chain, credential_access, T1552.001') }}]

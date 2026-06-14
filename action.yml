@@ -1,0 +1,71 @@
+name: "Sentryd supply-chain scan"
+description: >
+  Scan dependencies, lockfiles, and CI/CD config for malicious packages and
+  pipeline compromise (not just CVEs). Emits SARIF to the GitHub Security tab and
+  fails the build on findings at or above a chosen severity.
+author: "Sentryd"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Path to scan."
+    required: false
+    default: "."
+  fail-on:
+    description: "Minimum severity that fails the build (info|low|medium|high|critical)."
+    required: false
+    default: "high"
+  deep:
+    description: "Enable the LLM behavioral tier (requires ANTHROPIC_API_KEY in env)."
+    required: false
+    default: "false"
+  enrich:
+    description: "Enable network enrichment (OSV known-vulnerability lookups)."
+    required: false
+    default: "true"
+  upload-sarif:
+    description: "Upload the SARIF result to GitHub code scanning (needs security-events: write)."
+    required: false
+    default: "true"
+
+outputs:
+  sarif-file:
+    description: "Path to the generated SARIF file."
+    value: ${{ steps.scan.outputs.sarif-file }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install uv
+      shell: bash
+      run: curl -LsSf https://astral.sh/uv/install.sh | sh
+
+    - name: Run Sentryd
+      id: scan
+      shell: bash
+      env:
+        SARIF_PATH: ${{ runner.temp }}/sentryd.sarif
+      run: |
+        set +e
+        export PATH="$HOME/.local/bin:$PATH"
+        flags=(--output sarif --fail-on "${{ inputs.fail-on }}")
+        [ "${{ inputs.deep }}" = "true" ] && flags+=(--deep)
+        [ "${{ inputs.enrich }}" = "false" ] && flags+=(--no-enrich)
+        uv run --no-dev --project "$GITHUB_ACTION_PATH" sentryd scan "${{ inputs.path }}" \
+          "${flags[@]}" > "$SARIF_PATH"
+        code=$?
+        echo "sarif-file=$SARIF_PATH" >> "$GITHUB_OUTPUT"
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+
+    - name: Upload SARIF to code scanning
+      if: ${{ always() && inputs.upload-sarif == 'true' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ steps.scan.outputs.sarif-file }}
+        category: sentryd
+
+    - name: Enforce severity gate
+      shell: bash
+      run: exit ${{ steps.scan.outputs.exit-code }}

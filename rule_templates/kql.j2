@@ -1,0 +1,10 @@
+// Sentryd-generated detection (Microsoft Defender / Sentinel KQL)
+// Finding: {{ title | default('Suspicious package install-script credential access') }}
+// MITRE ATT&CK: {{ attack_technique | default('T1552.001 - Credentials In Files') }}
+// Description: {{ description | default('A package-manager install hook reads credential files and may exfiltrate them.') }}
+// Note: column names target the DeviceProcessEvents schema; tune for your tenant.
+DeviceProcessEvents
+| where InitiatingProcessFileName in~ ({{ parent_processes | default('"npm","node","python","pip"') }})
+| where ProcessCommandLine has_any ({{ command_line_contains | default('".npmrc",".aws/credentials",".config/gcloud"') }})
+| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine
+| order by Timestamp desc

@@ -1,0 +1,9 @@
+id: npm-install-stealer
+ecosystem: npm
+description: "Defanged postinstall credential stealer — would read ~/.npmrc and POST it out."
+defanged: true
+expected:
+  verdict: malicious
+  detectors: [npm-install-hook]
+  behaviors: [credential-exfiltration]
+source: "Synthetic, modeled on common npm install-hook token stealers."

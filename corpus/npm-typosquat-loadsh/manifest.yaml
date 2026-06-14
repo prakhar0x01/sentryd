@@ -1,0 +1,9 @@
+id: npm-typosquat-loadsh
+ecosystem: npm
+description: "Project depending on 'loadsh', a typosquat of 'lodash' (transposition)."
+defanged: true
+expected:
+  verdict: malicious
+  detectors: [typosquat-popular]
+  behaviors: []
+source: "Synthetic. 'loadsh' is a real historical typosquat name; no payload bundled here."

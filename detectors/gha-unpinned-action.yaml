@@ -1,0 +1,22 @@
+id: gha-unpinned-action
+name: "GitHub Actions step pinned to a mutable tag"
+category: ci-cd
+severity: medium
+confidence: high
+applies_to: [npm, pypi]
+signal:
+  type: ci-posture
+  params:
+    check: unpinned-action
+escalate_to_llm: false
+rationale: >
+  An action referenced by tag or branch (@v4, @main) instead of a full commit SHA
+  is mutable: if the upstream action is compromised or the tag is re-pointed, the
+  attacker gains code execution on your runner with your secrets. The signal is
+  deterministic and high-confidence; severity is medium because exploitation
+  depends on upstream compromise. ecosystem-agnostic — applies to any repo with
+  GitHub workflows.
+remediation: "Pin the action to a full 40-character commit SHA (e.g. uses: actions/checkout@<sha>)."
+references:
+  - https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions
+  - https://attack.mitre.org/techniques/T1195/

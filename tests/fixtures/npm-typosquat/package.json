@@ -1,0 +1,10 @@
+{
+  "name": "npm-typosquat-fixture",
+  "version": "1.0.0",
+  "description": "True-positive fixture: 'loadsh' is a typosquat of 'lodash' (transposition). Pinned + lockfile so ONLY the typosquat detector fires.",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "loadsh": "1.0.0"
+  }
+}

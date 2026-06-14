@@ -1,0 +1,9 @@
+id: npm-scoped-private
+ecosystem: npm
+description: "Benign app using a scoped private dependency — must not be flagged."
+defanged: true
+expected:
+  verdict: benign
+  detectors: []
+  behaviors: []
+source: "Synthetic hard true-negative (scoped name, looks internal but is legitimate)."

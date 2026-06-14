@@ -1,0 +1,9 @@
+id: npm-clean-lib
+ecosystem: npm
+description: "Benign library: popular pinned deps, lockfile, no install scripts."
+defanged: true
+expected:
+  verdict: benign
+  detectors: []
+  behaviors: []
+source: "Synthetic true-negative."

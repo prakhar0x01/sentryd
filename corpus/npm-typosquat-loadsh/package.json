@@ -1,0 +1,8 @@
+{
+  "name": "app-with-typosquat",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "loadsh": "1.0.0"
+  }
+}

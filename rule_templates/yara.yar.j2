@@ -1,0 +1,15 @@
+rule {{ rule_name | default('Sentryd_Suspicious_Package') }}
+{
+    meta:
+        description = "{{ description | default('Sentryd-generated signature for a suspicious package payload') }}"
+        author = "{{ author | default('Sentryd') }}"
+        date = "{{ date | default('2026-01-01') }}"
+        reference = "{{ reference | default('https://github.com/prakhar0x01/sentryd') }}"
+        hash = "{{ hash | default('0000000000000000000000000000000000000000000000000000000000000000') }}"
+    strings:
+{% for s in strings | default(['$a = ".npmrc"', '$b = "child_process"', '$c = "base64"']) %}
+        {{ s }}
+{% endfor %}
+    condition:
+        {{ condition | default('any of them') }}
+}

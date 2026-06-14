@@ -1,0 +1,24 @@
+site_name: Sentryd
+site_description: AI-assisted software supply-chain defense — finds malicious packages and pipeline compromise, explains every finding, and emits blue-team detection rules.
+repo_url: https://github.com/prakhar0x01/sentryd
+docs_dir: docs
+
+# Build with: pip install mkdocs-material && mkdocs serve
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: blue
+  features:
+    - navigation.sections
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Usage: usage.md
+  - Architecture: architecture.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.superfences
